@@ -1,0 +1,24 @@
+{
+  "name": "agentia",
+  "version": "1.18.0",
+  "description": "Copado CICD, Pipelines Advanced, Robotic Testing, and AI skills for Claude Code.",
+  "author": {
+    "name": "Copado Solutions",
+    "url": "https://www.copado.com"
+  },
+  "homepage": "https://developer.copado.com/docs",
+  "license": "MIT",
+  "repository": "https://github.com/CopadoSolutions/agentia-cli-plugin",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "copado",
+    "agentia",
+    "cicd",
+    "salesforce",
+    "salesforce devops",
+    "testing",
+    "robotic testing",
+    "mcp server",
+    "release management"
+  ]
+}
