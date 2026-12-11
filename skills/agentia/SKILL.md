@@ -47,10 +47,14 @@ Use the installed domain skill that matches the task:
 - `agentia-ai`: Copado AI operations.
 - `agentia-adv`: advanced pipeline workflows.
 
-Project-specific instructions take precedence over managed Agentia skills. Refresh managed skills with `agentia setup skills update`; do not hand-edit managed files.
+Project-specific instructions take precedence over managed Agentia skills. Run `agentia setup skills create` or `agentia setup skills update` for the portable `.agents/skills` folder. Use the `agentia setup` wizard to manage existing editor-specific skill copies; do not hand-edit managed files.
 
 ## Report back
 
 When you finish an Agentia operation, report the command path used, target IDs or names, final status, whether JSON was used, and any remaining manual action. Do not include secrets.
 
 For CLI upgrades, use `agentia update --check` (or `--check --json` for automation). Self-update runs `npm install --global` only from a global npm install; other layouts need `--force` or the manual npm command printed on failure. Behind TLS-inspecting proxies, the CLI merges the OS trust store on first outbound request; use `NODE_EXTRA_CA_CERTS=/path/to/corp-ca.pem` when the root is not in the OS store, or set `AGENTIA_TLS_SYSTEM_CA=false` to disable automatic merging. `agentia update` retries the version check through `npm view` so npm `cafile`/proxy settings apply. After a successful update, the CLI repairs Agentia Git excludes (global `core.excludesFile` for `.copado/`, with `.git/info/exclude` fallback) when applicable and warns about outdated MCP *config* entries, legacy `AGENTS.md` sections, and missing Salesforce tooling. Use `agentia setup doctor` for a read-only report, or run the focused commands (`setup mcp`, `setup gitignore`, `setup quality-gates`, `setup agents-md --yes`) instead of the full interactive `agentia setup` wizard when automating. Run `agentia setup skills update` in each project for managed skills, and reload Agentia MCP in your IDE when the CLI warns that older MCP *server processes* are still running, or when an Agentia MCP tool result ends with a notice that a newer version is installed (`--no-refresh` skips the automatic project refresh).
+
+## Command errors
+
+When a command (or matching MCP tool) fails: prefer a one-shot fix for clear local mistakes (flag syntax, typo in a just-supplied value, missing inferable required flag). Otherwise stop and tell the user the sanitized error details and concrete next actions.
